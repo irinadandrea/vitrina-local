@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { plans, pricingNotes } from "@/lib/content";
-import { waLink } from "@/lib/links";
+import { contactLink } from "@/lib/links";
 import { CheckIcon } from "./Icons";
 
 type Cur = "ars" | "usd";
@@ -68,7 +68,7 @@ export function Plans() {
               ))}
             </ul>
             <a
-              href={waLink(`Hola, me interesa el plan ${p.name} de Vitrina Local.`)}
+              href={contactLink(`Hola, me interesa el plan ${p.name} de Vitrina Local.`)}
               target="_blank"
               rel="noopener noreferrer"
               className={`mt-7 rounded-full px-5 py-3 text-center font-semibold transition ${p.featured ? "bg-brand text-white hover:bg-brand-dark" : "border border-line hover:border-ink"}`}

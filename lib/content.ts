@@ -4,11 +4,13 @@
 export const brand = {
   name: "Vitrina Local",
   url: "https://agenciavitrinalocal.vercel.app",
-  // WhatsApp de la agencia: código de país + 9 + área + número, sin espacios
-  whatsapp: "5491122789089",
+  // WhatsApp de la agencia: código de país + 9 + área + número, sin espacios.
+  // Mientras esté vacío, la web usa Instagram (mensaje directo) y email para el contacto.
+  whatsapp: "",
   email: "irinaszareyk@gmail.com",
   instagram: "https://instagram.com/agenciavitrinalocal",
   instagramHandle: "@agenciavitrinalocal",
+  instagramDM: "https://ig.me/m/agenciavitrinalocal",
 };
 
 export const nav = [
@@ -130,7 +132,7 @@ export const plans: Plan[] = [
 export const pricingNotes = {
   ars: "Precios en pesos argentinos. Se actualizan cada 3 meses.",
   usd: "Precios en dólares estadounidenses para clientes fuera de Argentina.",
-  pilot: "Cupos limitados de clientes piloto con descuento especial. Consulta por WhatsApp.",
+  pilot: "Cupos limitados de clientes piloto con descuento especial. Escríbenos para consultar.",
 };
 
 export const faqs = [
@@ -162,7 +164,7 @@ export const faqs = [
 
 export const contact = {
   title: "Pide tu diagnóstico gratis",
-  text: "Cuéntanos de tu negocio y te respondemos por WhatsApp con un análisis de tu ficha de Google y tus redes, sin compromiso.",
+  text: "Cuéntanos de tu negocio y te respondemos con un análisis de tu ficha de Google y tus redes, sin compromiso.",
   fields: {
     name: "Tu nombre",
     business: "Nombre del negocio",
@@ -170,5 +172,5 @@ export const contact = {
     interest: "¿Qué te interesa?",
   },
   interests: ["Reseñas en Google", "Página web", "Asistente IA en WhatsApp", "Publicidad", "Combo Total", "No sé, quiero asesoramiento"],
-  submit: "Enviar por WhatsApp",
+  submit: "Enviar solicitud",
 };

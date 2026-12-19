@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { nav } from "@/lib/content";
-import { waLink } from "@/lib/links";
+import { contactLink } from "@/lib/links";
 import { Logo } from "./Logo";
 
 export function Header() {
@@ -17,7 +17,7 @@ export function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <a href={waLink()} target="_blank" rel="noopener noreferrer" className="hidden rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-dark sm:inline-block">
+          <a href={contactLink()} target="_blank" rel="noopener noreferrer" className="hidden rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-dark sm:inline-block">
             Diagnóstico gratis
           </a>
           <button onClick={() => setOpen(!open)} className="grid h-10 w-10 place-items-center rounded-full border border-line md:hidden" aria-label="Abrir menú" aria-expanded={open}>

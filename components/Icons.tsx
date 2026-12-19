@@ -24,3 +24,9 @@ export const WhatsAppIcon = ({ className = "h-5 w-5" }: P) => (
 export const InstagramIcon = ({ className = "h-5 w-5" }: P) => (
   <svg viewBox="0 0 24 24" className={className} {...base} aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></svg>
 );
+
+import { hasWhatsApp } from "@/lib/links";
+export const ContactIcon = (p: P) => (hasWhatsApp ? <WhatsAppIcon {...p} /> : <InstagramIcon {...p} />);
+export const MailIcon = ({ className = "h-5 w-5" }: P) => (
+  <svg viewBox="0 0 24 24" className={className} {...base} aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+);

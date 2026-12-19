@@ -1,6 +1,6 @@
 import { hero } from "@/lib/content";
-import { waLink } from "@/lib/links";
-import { StarIcon, WhatsAppIcon } from "./Icons";
+import { contactLink } from "@/lib/links";
+import { ContactIcon, StarIcon, WhatsAppIcon } from "./Icons";
 
 function Stars({ n = 5 }: { n?: number }) {
   return (
@@ -68,8 +68,8 @@ export function Hero() {
           <h1 className="mt-5 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">{hero.title}</h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{hero.text}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={waLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 font-semibold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-dark">
-              <WhatsAppIcon /> {hero.cta}
+            <a href={contactLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 font-semibold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-dark">
+              <ContactIcon /> {hero.cta}
             </a>
             <a href="#planes" className="rounded-full border border-line px-6 py-3.5 font-semibold transition hover:border-ink">{hero.secondary}</a>
           </div>
