@@ -3,7 +3,7 @@
 
 export const brand = {
   name: "Vitrina Local",
-  url: "https://vitrina-local.vercel.app",
+  url: "https://agenciavitrinalocal.vercel.app",
   // WhatsApp de la agencia: código de país + 9 + área + número, sin espacios
   whatsapp: "5491122789089",
   email: "irinaszareyk@gmail.com",
