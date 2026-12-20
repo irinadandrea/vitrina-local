@@ -218,7 +218,7 @@ export function DemoChat() {
 
       {/* Opciones rápidas */}
       {!typing && (
-        <div className="flex gap-2 overflow-x-auto px-3 pb-2">
+        <div className="flex gap-2 overflow-x-auto px-3 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {mode === "chat" || mode === "done" ? (
             <>
               <button className={chip} onClick={() => quick("Reservar turno", () => startBooking())}>📅 Reservar turno</button>
