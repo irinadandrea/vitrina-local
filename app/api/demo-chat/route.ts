@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { demoSystemPrompt, localDemoAnswer } from "@/lib/demo";
+import { inmoSystemPrompt, localInmoAnswer } from "@/lib/demo-inmo";
 
 type Msg = { role: "user" | "assistant"; text: string };
 
@@ -22,7 +23,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ reply: "Recibí muchos mensajes seguidos 😅 Esperá un minuto y seguimos.", source: "local" });
   }
 
-  let body: { messages?: Msg[] };
+  let body: { messages?: Msg[]; business?: string };
   try {
     body = await req.json();
   } catch {
@@ -42,9 +43,13 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "bad_request" }, { status: 400 });
   }
 
+  const isInmo = body.business === "inmobiliaria";
+  const localAnswer = isInmo ? localInmoAnswer : localDemoAnswer;
+  const systemPrompt = isInmo ? inmoSystemPrompt() : demoSystemPrompt();
+
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    return NextResponse.json({ reply: localDemoAnswer(last.text), source: "local" });
+    return NextResponse.json({ reply: localAnswer(last.text), source: "local" });
   }
 
   const model = process.env.GEMINI_MODEL || "gemini-flash-lite-latest";
@@ -53,7 +58,7 @@ export async function POST(req: Request) {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: demoSystemPrompt() }] },
+        systemInstruction: { parts: [{ text: systemPrompt }] },
         contents: messages.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.text }] })),
         generationConfig: { maxOutputTokens: 1024, temperature: 0.4 },
       }),
@@ -72,6 +77,6 @@ export async function POST(req: Request) {
     return NextResponse.json({ reply, source: "ai" });
   } catch (err) {
     console.error("[demo-chat]", err);
-    return NextResponse.json({ reply: localDemoAnswer(last.text), source: "local" });
+    return NextResponse.json({ reply: localAnswer(last.text), source: "local" });
   }
 }
