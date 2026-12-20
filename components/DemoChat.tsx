@@ -5,10 +5,14 @@ import { BOOKING_INTENT, HUMAN_INTENT, SLOTS, demoBusiness, peso, priceList, ser
 
 type Msg = { role: "user" | "assistant"; text: string; time: string };
 type Mode = "chat" | "service" | "day" | "time" | "name" | "done";
-type Day = { key: string; label: string; long: string };
+type Day = { key: string; label: string; long: string; dow: number };
 
 const now = () => new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit", hour12: false });
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+// Feriados en los que el negocio cierra (mes-día)
+const CLOSED = ["12-25", "1-1", "5-1", "7-9"];
+const WEEKDAYS: [RegExp, number][] = [[/lunes/i, 1], [/martes/i, 2], [/mi[eé]rcoles/i, 3], [/jueves/i, 4], [/viernes/i, 5], [/s[aá]bado/i, 6]];
 
 // Próximos 6 días hábiles (lunes a sábado), desde mañana
 function nextDays(): Day[] {
@@ -16,11 +20,12 @@ function nextDays(): Day[] {
   const d = new Date();
   while (out.length < 6) {
     d.setDate(d.getDate() + 1);
-    if (d.getDay() === 0) continue;
+    const md = `${d.getMonth() + 1}-${d.getDate()}`;
+    if (d.getDay() === 0 || CLOSED.includes(md)) continue;
     const wd = d.toLocaleDateString("es-AR", { weekday: "short" }).replace(".", "").slice(0, 3);
     const short = `${wd} ${d.getDate()}/${d.getMonth() + 1}`;
     const long = d.toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" }).replace(",", "");
-    out.push({ key: d.toISOString().slice(0, 10), label: cap(short), long });
+    out.push({ key: d.toISOString().slice(0, 10), label: cap(short), long, dow: d.getDay() });
   }
   return out;
 }
@@ -69,10 +74,27 @@ export function DemoChat() {
     return next;
   };
 
-  async function startBooking(preset?: Service) {
+  async function showTimes(d: Day) {
+    booking.current.day = d;
+    const free = freeSlots(d.key);
+    if (!free.length) {
+      await say(`Uh, el ${d.long} ya está completo. ¿Probamos con otro día?`);
+      setMode("day");
+      return;
+    }
+    await say(`Para el ${d.long} tengo libres estos horarios 👇 (los demás ya están reservados)`);
+    setMode("time");
+  }
+
+  async function startBooking(preset?: Service, dayHint?: Day) {
     booking.current = {};
     if (preset) {
       booking.current.service = preset;
+      if (dayHint) {
+        await say(`¡Genial! ${preset.name} (${peso(preset.price)}).`);
+        await showTimes(dayHint);
+        return;
+      }
       await say(`¡Genial! ${preset.name} (${peso(preset.price)}). ¿Qué día te queda mejor?`);
       setMode("day");
     } else {
@@ -92,15 +114,7 @@ export function DemoChat() {
   async function pickDay(d: Day) {
     addUser(d.label);
     setMode("chat");
-    booking.current.day = d;
-    const free = freeSlots(d.key);
-    await say(`Para el ${d.long} tengo libres estos horarios 👇 (los demás ya están reservados)`);
-    if (!free.length) {
-      await say("Uh, ese día ya está completo. ¿Probamos con otro?");
-      setMode("day");
-      return;
-    }
-    setMode("time");
+    await showTimes(d);
   }
 
   async function pickTime(t: string) {
@@ -149,7 +163,9 @@ export function DemoChat() {
     setMode("chat");
 
     const service = services.find((s) => s.keywords.test(t.toLowerCase()));
-    if (BOOKING_INTENT.test(t)) return startBooking(service);
+    const dow = WEEKDAYS.find(([re]) => re.test(t))?.[1];
+    const dayHint = dow ? days.find((d) => d.dow === dow) : undefined;
+    if (BOOKING_INTENT.test(t)) return startBooking(service, dayHint);
     if (HUMAN_INTENT.test(t)) return human();
 
     setTyping(true);
