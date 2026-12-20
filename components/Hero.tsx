@@ -52,7 +52,9 @@ function Showcase() {
           <p className="ml-auto w-fit rounded-lg rounded-tr-none bg-[#d9fdd3] px-3 py-2">15:30 porfa 🙌 <span className="ml-1 text-[10px] text-muted">23:48</span></p>
         </div>
       </div>
-      <p className="mt-3 text-center text-xs text-muted">Ejemplo ilustrativo</p>
+      <p className="mt-3 text-center text-xs text-muted">
+        Ejemplo ilustrativo · <a href="/demo" className="font-semibold text-brand underline-offset-2 hover:underline">Pruébalo en vivo →</a>
+      </p>
     </div>
   );
 }

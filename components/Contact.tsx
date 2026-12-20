@@ -2,8 +2,8 @@
 
 import { useState, type FormEvent } from "react";
 import { brand, contact } from "@/lib/content";
-import { contactLabel, contactLink, hasWhatsApp, mailLink, waLink } from "@/lib/links";
-import { ContactIcon, InstagramIcon, MailIcon, WhatsAppIcon } from "./Icons";
+import { contactLabel, contactLink, hasWhatsApp, mailLink, waContactLink, waLink } from "@/lib/links";
+import { ContactIcon, InstagramIcon, LinkedInIcon, MailIcon, WhatsAppIcon } from "./Icons";
 import { Logo } from "./Logo";
 
 export function Contact() {
@@ -28,6 +28,11 @@ export function Contact() {
           <h2 className="text-3xl font-extrabold tracking-tight sm:text-5xl">{contact.title}</h2>
           <p className="mt-4 max-w-md text-lg text-white/70">{contact.text}</p>
           <div className="mt-8 flex flex-wrap gap-3">
+            {!hasWhatsApp && brand.whatsappContact && (
+              <a href={waContactLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 font-semibold text-ink">
+                <WhatsAppIcon /> {brand.whatsappContactLabel}
+              </a>
+            )}
             {hasWhatsApp && (
               <a href={waLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 font-semibold text-ink">
                 <WhatsAppIcon /> WhatsApp
@@ -71,8 +76,14 @@ export function Contact() {
       </div>
 
       <footer className="border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-8 text-sm text-white/60 sm:flex-row">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 pt-8 pb-24 text-center text-sm text-white/60 sm:flex-row sm:pb-8 sm:text-left">
           <span className="[&_span]:text-white"><Logo /></span>
+          <nav aria-label="Redes" className="flex items-center gap-4">
+            <a href="/demo" className="font-semibold text-white/80 hover:text-white">Demo</a>
+            <a href={brand.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:text-white"><InstagramIcon /></a>
+            <a href={brand.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hover:text-white"><LinkedInIcon /></a>
+            <a href={waContactLink()} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="hover:text-white"><WhatsAppIcon /></a>
+          </nav>
           <span>© {new Date().getFullYear()} Vitrina Local · Marketing digital para negocios locales</span>
         </div>
       </footer>

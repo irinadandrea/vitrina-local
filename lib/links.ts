@@ -10,6 +10,10 @@ export const waLink = (text = DEFAULT) =>
 // Canal principal de contacto: WhatsApp si está configurado; si no, mensaje directo de Instagram.
 export const contactLink = (text = DEFAULT) => (hasWhatsApp ? waLink(text) : brand.instagramDM);
 
+// WhatsApp extra de contacto (se muestra además de Instagram)
+export const waContactLink = (text = DEFAULT) =>
+  `https://wa.me/${brand.whatsappContact}?text=${encodeURIComponent(text)}`;
+
 export const contactLabel = hasWhatsApp ? "WhatsApp" : "Instagram";
 
 export const mailLink = (subject: string, body: string) =>

@@ -39,6 +39,11 @@ export function Services() {
                   <li key={p} className="flex gap-2 text-sm"><CheckIcon className="h-5 w-5 shrink-0 text-brand" /> {p}</li>
                 ))}
               </ul>
+              {s.demo && (
+                <a href={s.demo} className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark">
+                  Probar la demo en vivo →
+                </a>
+              )}
             </article>
           );
         })}

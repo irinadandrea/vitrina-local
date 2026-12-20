@@ -11,6 +11,11 @@ export const brand = {
   instagram: "https://instagram.com/agenciavitrinalocal",
   instagramHandle: "@agenciavitrinalocal",
   instagramDM: "https://ig.me/m/agenciavitrinalocal",
+  // WhatsApp de contacto que se muestra como opción extra (no reemplaza a Instagram como canal principal).
+  whatsappContact: "5491122789089",
+  whatsappContactLabel: "+54 9 11 2278-9089",
+  linkedin: "https://www.linkedin.com/company/agenciavitrinalocal",
+  demo: "/demo",
 };
 
 export const nav = [
@@ -39,7 +44,7 @@ export const problems = {
   ],
 };
 
-export type Service = { icon: "star" | "web" | "bot" | "ads"; title: string; text: string; points: string[] };
+export type Service = { icon: "star" | "web" | "bot" | "ads"; title: string; text: string; points: string[]; demo?: string };
 
 export const services: Service[] = [
   {
@@ -59,6 +64,7 @@ export const services: Service[] = [
     title: "Asistente de IA en WhatsApp",
     text: "Responde precios, horarios y preguntas frecuentes al instante y agenda turnos, de día y de noche.",
     points: ["Entrenado con la info de tu negocio", "Toma turnos y deriva a una persona", "Funciona también en Instagram"],
+    demo: "/demo",
   },
   {
     icon: "ads",
