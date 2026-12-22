@@ -76,7 +76,7 @@ export function Contact() {
       </div>
 
       <footer className="border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 pt-8 pb-24 text-center text-sm text-white/60 sm:flex-row sm:pb-8 sm:text-left">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 pt-8 pb-40 text-center text-sm text-white/60 sm:flex-row sm:pb-8 sm:text-left">
           <span className="[&_span]:text-white"><Logo /></span>
           <nav aria-label="Redes" className="flex items-center gap-4">
             <a href="/demo" className="font-semibold text-white/80 hover:text-white">Demo</a>
